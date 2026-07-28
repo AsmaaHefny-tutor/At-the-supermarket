@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arabic Supermarket + Alif Madd Worksheet</title>
+    <style>
+        :root {
+            --bg-color: #f7f9fc;
+            --card-bg: #ffffff;
+            --primary-pink: #fbcfe8;
+            --primary-pink-dark: #f472b6;
+            --pastel-blue: #e0f2fe;
+            --pastel-blue-dark: #38bdf8;
+            --pastel-green: #dcfce7;
+            --pastel-green-dark: #4ade80;
+            --pastel-yellow: #fef9c3;
+            --pastel-purple: #f3e8ff;
+            --pastel-purple-dark: #c084fc;
+            --text-color: #334155;
+            --text-muted: #64748b;
+            --correct-bg: #d1fae5;
+            --correct-border: #10b981;
+            --wrong-bg: #ffe4e6;
+            --wrong-border: #f43f5e;
+            --border-radius: 18px;
+            --box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Sticky Header Bar */
+        .sticky-bar {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-radius: var(--border-radius);
+            padding: 15px 25px;
+            box-shadow: var(--box-shadow);
+            border: 2px solid var(--primary-pink);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .progress-container {
+            flex: 1;
+            min-width: 200px;
+            background-color: #e2e8f0;
+            height: 14px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--pastel-blue-dark), var(--primary-pink-dark));
+            transition: width 0.3s ease;
+        }
+
+        /* Header Card */
+        .header-card {
+            background: linear-gradient(135deg, var(--pastel-blue), var(--primary-pink));
+            padding: 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            border: 3px solid #ffffff;
+        }
+
+        .header-card h1 {
+            font-size: 2.2rem;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .header-card h2 {
+            font-size: 1.5rem;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--box-shadow);
+            border: 2px solid #f1f5f9;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            border-bottom: 3px dashed var(--primary-pink);
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .question-block {
+            background-color: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 18px;
+            transition: all 0.2s ease;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1e293b;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        /* Custom Radio Buttons */
+        .option-label {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            padding: 12px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .option-label:hover {
+            border-color: var(--pastel-blue-dark);
+            background: var(--pastel-blue);
+        }
+
+        .option-label input {
+            display: none;
+        }
+
+        .custom-radio {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #94a3b8;
+            border-radius: 50%;
+            display: inline-block;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .option-label input:checked + .custom-radio {
+            border-color: var(--primary-pink-dark);
+            background-color: var(--primary-pink-dark);
+        }
+
+        .option-label input:checked + .custom-radio::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .option-label input:checked ~ .option-text-val {
+            font-weight: bold;
+        }
+
+        /* Matching Section */
+        .matching-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .matching-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            gap: 15px;
+        }
+
+        .matching-item {
+            font-size: 1.2rem;
+            font-weight: bold;
+            width: 35%;
+        }
+
+        .matching-select {
+            width: 60%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 2px solid #cbd5e1;
+            font-size: 1rem;
+            background: white;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .matching-select:focus {
+            border-color: var(--pastel-purple-dark);
+        }
+
+        /* Drag and Drop Styling */
+        .drag-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .drag-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--pastel-purple);
+            padding: 15px;
+            border-radius: 12px;
+            min-height: 60px;
+            align-items: center;
+        }
+
+        .draggable {
+            background: white;
+            border: 2px solid var(--pastel-purple-dark);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: grab;
+            font-weight: bold;
+            font-size: 1.05rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            user-select: none;
+        }
+
+        .draggable:active {
+            cursor: grabbing;
+        }
+
+        .drop-targets {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .drop-card {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .drop-zone {
+            width: 130px;
+            height: 42px;
+            border: 2px solid #cbd5e1;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .drop-zone.hovered {
+            background: var(--pastel-yellow);
+            border-color: #f59e0b;
+        }
+
+        /* Direction specific utilities */
+        .ltr { dir: ltr; direction: ltr; text-align: left; }
+        .rtl { dir: rtl; direction: rtl; text-align: right; }
+        .en-text { font-family: sans-serif; direction: ltr; display: inline-block; }
+
+        /* Results & Feedback Styling */
+        .feedback-badge {
+            display: none;
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: bold;
+        }
+
+        /* Post- submission styles */
+        .submitted .question-block.is-correct,
+        .submitted .matching-row.is-correct,
+        .submitted .drop-card.is-correct {
+            background-color: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+        }
+
+        .submitted .question-block.is-wrong,
+        .submitted .matching-row.is-wrong,
+        .submitted .drop-card.is-wrong {
+            background-color: var(--wrong-bg) !important;
+            border-color: var(--wrong-border) !important;
+        }
+
+        .submitted .option-label.correct-choice {
+            background-color: var(--correct-bg);
+            border-color: var(--correct-border);
+            font-weight: bold;
+        }
+
+        .submitted .option-label.wrong-choice {
+            background-color: var(--wrong-bg);
+            border-color: var(--wrong-border);
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(34, 197, 94, 0.3);
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #f472b6, #ec4899);
+            color: white;
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            color: white;
+        }
+
+        /* Results Display Card */
+        #results-card {
+            display: none;
+            background: linear-gradient(135deg, var(--pastel-yellow), #ffffff);
+            border: 3px solid #f59e0b;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .score-big {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #d97706;
+            margin: 10px 0;
+        }
+
+        .motivational-msg {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        /* Confetti / Celebration canvas */
+        #celeb-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Responsive Tweaks */
+        @media (max-width: 600px) {
+            .header-card h1 { font-size: 1.6rem; }
+            .header-card h2 { font-size: 1.2rem; }
+            .matching-row { flex-direction: column; align-items: stretch; }
+            .matching-item { width: 100%; text-align: center; }
+            .matching-select { width: 100%; }
+            .drop-card { flex-direction: column; gap: 8px; text-align: center; }
+            .drop-zone { width: 100%; }
+        }
+
+        @media print {
+            .sticky-bar, .btn-group, #celeb-canvas { display: none !important; }
+            body { background: white; }
+            .section-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="celeb-canvas"></canvas>
+
+    <div class="container">
+
+        <!-- Sticky Progress Header -->
+        <div class="sticky-bar">
+            <span style="font-weight: bold;">التقدم | Progress</span>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <span id="progress-text" style="font-size: 0.9rem; color: var(--text-muted);">0%</span>
+        </div>
+
+        <!-- Main Header -->
+        <div class="header-card">
+            <h1>🛒 Arabic Supermarket + Alif Madd Worksheet</h1>
+            <h2>ورقة عمل: السوبر ماركت والمد بالألف</h2>
+        </div>
+
+        <!-- Section 1: Multiple Choice -->
+        <div class="section-card" id="sec-1">
+            <h3 class="section-title"> Section 1: Multiple Choice | اختيار من متعدد</h3>
+            <div id="mcq-container"></div>
+        </div>
+
+        <!-- Section 2: True or False -->
+        <div class="section-card" id="sec-2">
+            <h3 class="section-title"> Section 2: True or False | صح أم خطأ</h3>
+            <div id="tf-container"></div>
+        </div>
+
+        <!-- Section 3: Drag and Drop -->
+        <div class="section-card" id="sec-3">
+            <h3 class="section-title"> Section 3: Drag and Drop | السحب والإفلات</h3>
+            <p style="margin-bottom: 15px; color: var(--text-muted);">Drag the words from the bank and drop them into the correct matching box.</p>
+            <div class="drag-container">
+                <div class="drag-bank" id="drag-bank"></div>
+                <div class="drop-targets" id="drop-targets"></div>
+            </div>
+        </div>
+
+        <!-- Section 4: Matching -->
+        <div class="section-card" id="sec-4">
+            <h3 class="section-title"> Section 4: Matching | التوصيل</h3>
+            <p style="margin-bottom: 15px; color: var(--text-muted);">Select the correct English translation for each Arabic item.</p>
+            <div class="matching-container" id="matching-container"></div>
+        </div>
+
+        <!-- Section 5: Dialogue Questions -->
+        <div class="section-card" id="sec-5">
+            <h3 class="section-title"> Section 5: Dialogue Questions | أسئلة على الحوار</h3>
+            <div id="dialogue-container"></div>
+        </div>
+
+        <!-- Section 6: Alif Madd -->
+        <div class="section-card" id="sec-6">
+            <h3 class="section-title"> Section 6: Alif Madd | المد بالألف</h3>
+            <div id="alifmadd-container"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-group">
+            <button class="btn btn-submit" onclick="submitWorksheet()">إرسال الإجابات | Submit Answers</button>
+            <button class="btn btn-reset" onclick="resetWorksheet()">إعادة المحاولة | Reset</button>
+            <button class="btn btn-print" onclick="window.print()">طباعة | Print</button>
+        </div>
+
+        <!-- Results Card -->
+        <div class="section-card" id="results-card">
+            <h2>النتيجة | Result</h2>
+            <div class="score-big" id="score-display">0 / 0</div>
+            <div style="font-size: 1.3rem; margin-bottom: 10px;" id="percentage-display">0%</div>
+            <div class="motivational-msg" id="motivational-msg"></div>
+        </div>
+
+    </div>
+
+    <script>
+        /* --- DATA STRUCTURES (Based strictly on uploaded lesson material) --- */
+
+        // MCQ Questions (10 items: mixed)
+        const mcqData = [
+            {
+                q: "What is the price of apples per kilo in the dialogue? (كم سعر التفاح؟)",
+                options: ["45 جنيه", "70 جنيه", "115 جنيه", "50 جنيه"],
+                correct: "70 جنيه"
+            },
+            {
+                q: "What does 'لبن' (Laban) mean in English?",
+                options: ["Milk", "Cheese", "Water", "Juice"],
+                correct: "Milk"
+            },
+            {
+                q: "How do you sound out 'بَ' with Alif Madd (بَ + ا)?",
+                options: ["بِ", "بُ", "با", "بَ"],
+                correct: "با"
+            },
+            {
+                q: "Where is the fresh milk located in the store? (أين يوجد اللبن الطازة؟)",
+                options: ["في التلاجة (In the fridge)", "على الرف (On the shelf)", "خارج المحل (Outside)", "غير موجود (Not available)"],
+                correct: "في التلاجة (In the fridge)"
+            },
+            {
+                q: "What is the Franco-Arabic spelling for 'شاي'?",
+                options: ["Shay", "Aaseer", "Bayd", "Moz"],
+                correct: "Shay"
+            },
+            {
+                q: "Convert the short vowel word 'جَدَ' using Alif Madd:",
+                options: ["جُدُ", "جَادَ", "جَديد", "مَجَدَ"],
+                correct: "جَادَ"
+            },
+            {
+                q: "What was the total bill (الحساب كله) for Kristina?",
+                options: ["70 جنيه", "45 جنيه", "115 جنيه", "100 جنيه"],
+                correct: "115 جنيه"
+            },
+            {
+                q: "What does 'عصير' ('aaseer) mean?",
+                options: ["Juice", "Tea", "Water", "Sugar"],
+                correct: "Juice"
+            },
+            {
+                q: "Which word contains an Alif Madd (مد بالألف)?",
+                options: ["كَتَبَ", "كَاتِبَ", "لَبَن", "بَيْض"],
+                correct: "كَاتِبَ"
+            },
+            {
+                q: "What is the Egyptian Arabic word for Bread shown in the lesson?",
+                options: ["خبز (عيش)", "أرز", "بطاطس", "جبنة"],
+                correct: "خبز (عيش)"
+            }
+        ];
+
+        // True or False (10 items)
+        const tfData = [
+            { q: "The cashier's name tag in the image says 'معتز'.", correct: "صح (True)" },
+            { q: "A bottle of milk costs 70 pounds (45 جنيه).", correct: "خطأ (False)" },
+            { q: "'Tamatem' (طماطم) translates to Potatoes.", correct: "خطأ (False)" },
+            { q: "Fatha ( َ ) + Alif ( ا ) creates a Long 'A' sound.", correct: "صح (True)" },
+            { q: "Kristina bought 2 kilos of apples.", correct: "خطأ (False)" },
+            { q: "The word 'نَامَ' is the long vowel form of 'نَمَ'.", correct: "صح (True)" },
+            { q: "'Shokran, ma3 assalama' means 'Thank you, goodbye'.", correct: "صح (True)" },
+            { q: "'دجاج (فراخ)' in Franco is written as 'Farakh'.", correct: "صح (True)" },
+            { q: "The phrase 'أي خدمة؟' means 'How much is this?'.", correct: "خطأ (False)" },
+            { q: "'تَ' with Alif Madd becomes 'تا'.", correct: "صح (True)" }
+        ];
+
+        // Drag & Drop Items (8 pairs)
+        const dragData = [
+            { label: "تفاح (Franco)", target: "Tuffah" },
+            { label: "Banana (Arabic)", target: "موز" },
+            { label: "Cheese (Arabic)", target: "جبنة" },
+            { label: " Water (Franco)", target: "Maya" },
+            { label: " Short vowel: 'عَبَدَ' → Long vowel:", target: "عَابِدَ" },
+            { label: " Short vowel: 'سَمِعَ' → Long vowel:", target: "سَامِعَ" },
+            { label: " Cucumber (Franco)", target: "Kheyar" },
+            { label: " Rice (Arabic)", target: "أرز" }
+        ];
+
+        // Matching Items (10 items)
+        const matchingData = [
+            { ar: "تفاح", en: "Apple" },
+            { ar: "لبن", en: "Milk" },
+            { ar: "خبز", en: "Bread" },
+            { ar: "أرز", en: "Rice" },
+            { ar: "بطاطس", en: "Potatoes" },
+            { ar: "موز", en: "Banana" },
+            { ar: "بيض", en: "Eggs" },
+            { ar: "ماء", en: "Water" },
+            { ar: "شاي", en: "Tea" },
+            { ar: "سكر", en: "Sugar" }
+        ];
+
+        // Dialogue Comprehension Questions (4 items)
+        const dialogueData = [
+            {
+                q: "How does the Cashier welcome the customer at the beginning?",
+                options: ["أهلاً وسهلاً ! أي خدمة ؟", "مع السلامة!", "بكام التفاح؟", "شكراً جزيلاً"],
+                correct: "أهلاً وسهلاً ! أي خدمة ؟"
+            },
+            {
+                q: "What items did the customer buy in total?",
+                options: ["1 Kilo Apples + 1 Bottle of Milk", "2 Kilos Apples + Juice", "Bread + Eggs", "Tea + Sugar"],
+                correct: "1 Kilo Apples + 1 Bottle of Milk"
+            },
+            {
+                q: "What phrase did the cashier say when concluding the service?",
+                options: ["نورتينا!", "عايزة كيلو", "بكام ده؟", "في التلاجة"],
+                correct: "نورتينا!"
+            },
+            {
+                q: "What is the price of the bottle of milk (إزازة اللبن)?",
+                options: ["45 جنيه", "70 جنيه", "115 جنيه", "15 جنيه"],
+                correct: "45 جنيه"
+            }
+        ];
+
+        // Alif Madd Exercises (6 items)
+        const alifMaddData = [
+            { q: "بَ + ا = ؟", options: ["با", "بو", "بي"], correct: "با" },
+            { q: "تَ + ا = ؟", options: ["تا", "تو", "تي"], correct: "تا" },
+            { q: "مَ + ا = ؟", options: ["ما", "مو", "مي"], correct: "ما" },
+            { q: "قَ + ا = ؟", options: ["قا", "قو", "قي"], correct: "قا" },
+            { q: "Choose long vowel form of 'نَمَ':", options: ["نَامَ", "نَوْم", "يَنَام"], correct: "نَامَ" },
+            { q: "Choose long vowel form of 'ذَهُبَ / ذَهَبَ':", options: ["ذَاهِبَ", "ذَهَبَ", "مَذْهَب"], correct: "ذَاهِبَ" }
+        ];
+
+        // Global State
+        let totalItemsCount = 0;
+
+        // Shuffle Array helper
+        function shuffle(array) {
+            let arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Render Functions
+        function renderMCQ() {
+            const container = document.getElementById('mcq-container');
+            container.innerHTML = '';
+            mcqData.forEach((item, idx) => {
+                const shuffledOpts = shuffle(item.options);
+                let optsHTML = '';
+                shuffledOpts.forEach((opt, oIdx) => {
+                    optsHTML += `
+                        <label class="option-label" id="mcq-lbl-${idx}-${oIdx}">
+                            <input type="radio" name="mcq-${idx}" value="${opt}" onchange="updateProgress()">
+                            <span class="custom-radio"></span>
+                            <span class="option-text-val">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="question-block" id="mcq-block-${idx}">
+                        <div class="question-text">${idx + 1}. ${item.q}</div>
+                        <div class="options-grid">${optsHTML}</div>
+                        <div class="feedback-badge" id="mcq-fb-${idx}"></div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderTF() {
+            const container = document.getElementById('tf-container');
+            container.innerHTML = '';
+            tfData.forEach((item, idx) => {
+                const opts = ["صح (True)", "خطأ (False)"];
+                let optsHTML = '';
+                opts.forEach((opt, oIdx) => {
+                    optsHTML += `
+                        <label class="option-label" id="tf-lbl-${idx}-${oIdx}">
+                            <input type="radio" name="tf-${idx}" value="${opt}" onchange="updateProgress()">
+                            <span class="custom-radio"></span>
+                            <span class="option-text-val">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="question-block" id="tf-block-${idx}">
+                        <div class="question-text">${idx + 1}. ${item.q}</div>
+                        <div class="options-grid" style="grid-template-columns: repeat(2, 1fr);">${optsHTML}</div>
+                        <div class="feedback-badge" id="tf-fb-${idx}"></div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderDragDrop() {
+            const bank = document.getElementById('drag-bank');
+            const targets = document.getElementById('drop-targets');
+            bank.innerHTML = '';
+            targets.innerHTML = '';
+
+            // Shuffle draggable tokens
+            const tokens = shuffle(dragData.map(d => d.target));
+            tokens.forEach((tok, i) => {
+                bank.innerHTML += `<div class="draggable" draggable="true" id="drag-${i}" ondragstart="drag(event)">${tok}</div>`;
+            });
+
+            dragData.forEach((item, idx) => {
+                targets.innerHTML += `
+                    <div class="drop-card" id="drag-card-${idx}">
+                        <span style="font-weight: bold;">${item.label}</span>
+                        <div class="drop-zone" id="drop-zone-${idx}" ondrop="drop(event, ${idx})" ondragover="allowDrop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)" data-answer=""></div>
+                        <div class="feedback-badge" id="drag-fb-${idx}"></div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderMatching() {
+            const container = document.getElementById('matching-container');
+            container.innerHTML = '';
+            
+            // Collect all english options
+            const englishOptions = shuffle(matchingData.map(m => m.en));
+
+            matchingData.forEach((item, idx) => {
+                let selectOpts = `<option value="">-- Choose / اختر --</option>`;
+                englishOptions.forEach(opt => {
+                    selectOpts += `<option value="${opt}">${opt}</option>`;
+                });
+
+                container.innerHTML += `
+                    <div class="matching-row" id="matching-row-${idx}">
+                        <span class="matching-item">${item.ar}</span>
+                        <select class="matching-select" id="matching-sel-${idx}" onchange="updateProgress()">
+                            ${selectOpts}
+                        </select>
+                        <div class="feedback-badge" id="matching-fb-${idx}"></div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderDialogue() {
+            const container = document.getElementById('dialogue-container');
+            container.innerHTML = '';
+            dialogueData.forEach((item, idx) => {
+                const shuffledOpts = shuffle(item.options);
+                let optsHTML = '';
+                shuffledOpts.forEach((opt, oIdx) => {
+                    optsHTML += `
+                        <label class="option-label" id="dial-lbl-${idx}-${oIdx}">
+                            <input type="radio" name="dial-${idx}" value="${opt}" onchange="updateProgress()">
+                            <span class="custom-radio"></span>
+                            <span class="option-text-val">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="question-block" id="dial-block-${idx}">
+                        <div class="question-text">${idx + 1}. ${item.q}</div>
+                        <div class="options-grid">${optsHTML}</div>
+                        <div class="feedback-badge" id="dial-fb-${idx}"></div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderAlifMadd() {
+            const container = document.getElementById('alifmadd-container');
+            container.innerHTML = '';
+            alifMaddData.forEach((item, idx) => {
+                const shuffledOpts = shuffle(item.options);
+                let optsHTML = '';
+                shuffledOpts.forEach((opt, oIdx) => {
+                    optsHTML += `
+                        <label class="option-label" id="am-lbl-${idx}-${oIdx}">
+                            <input type="radio" name="am-${idx}" value="${opt}" onchange="updateProgress()">
+                            <span class="custom-radio"></span>
+                            <span class="option-text-val">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="question-block" id="am-block-${idx}">
+                        <div class="question-text">${idx + 1}. ${item.q}</div>
+                        <div class="options-grid" style="grid-template-columns: repeat(3, 1fr);">${optsHTML}</div>
+                        <div class="feedback-badge" id="am-fb-${idx}"></div>
+                    </div>
+                `;
+            });
+        }
+
+        /* Drag and Drop Handlers */
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function dragEnter(ev) {
+            ev.target.classList.add('hovered');
+        }
+
+        function dragLeave(ev) {
+            ev.target.classList.remove('hovered');
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+
+        function drop(ev, idx) {
+            ev.preventDefault();
+            let dropZone = ev.target;
+            if (!dropZone.classList.contains('drop-zone')) {
+                dropZone = dropZone.closest('.drop-zone');
+            }
+            dropZone.classList.remove('hovered');
+            
+            const data = ev.dataTransfer.getData("text");
+            const draggedEl = document.getElementById(data);
+
+            if (draggedEl) {
+                // If drop zone already has a child, move it back to bank
+                if (dropZone.children.length > 0) {
+                    document.getElementById('drag-bank').appendChild(dropZone.children[0]);
+                }
+                dropZone.appendChild(draggedEl);
+                dropZone.setAttribute('data-answer', draggedEl.innerText.trim());
+                updateProgress();
+            }
+        }
+
+        /* Progress Tracker */
+        function updateProgress() {
+            let answered = 0;
+
+            // MCQ
+            mcqData.forEach((_, i) => {
+                if (document.querySelector(`input[name="mcq-${i}"]:checked`)) answered++;
+            });
+            // TF
+            tfData.forEach((_, i) => {
+                if (document.querySelector(`input[name="tf-${i}"]:checked`)) answered++;
+            });
+            // Drag
+            dragData.forEach((_, i) => {
+                const zone = document.getElementById(`drop-zone-${i}`);
+                if (zone && zone.children.length > 0) answered++;
+            });
+            // Matching
+            matchingData.forEach((_, i) => {
+                const sel = document.getElementById(`matching-sel-${i}`);
+                if (sel && sel.value !== "") answered++;
+            });
+            // Dialogue
+            dialogueData.forEach((_, i) => {
+                if (document.querySelector(`input[name="dial-${i}"]:checked`)) answered++;
+            });
+            // Alif Madd
+            alifMaddData.forEach((_, i) => {
+                if (document.querySelector(`input[name="am-${i}"]:checked`)) answered++;
+            });
+
+            const pct = Math.round((answered / totalItemsCount) * 100);
+            document.getElementById('progress-bar').style.width = pct + '%';
+            document.getElementById('progress-text').innerText = pct + '%';
+        }
+
+        /* Submission & Evaluation */
+        function submitWorksheet() {
+            let score = 0;
+            let total = totalItemsCount;
+            let summaryAnswers = [];
+
+            document.body.classList.add('submitted');
+
+            // 1. Evaluate MCQ
+            mcqData.forEach((item, i) => {
+                const selected = document.querySelector(`input[name="mcq-${i}"]:checked`);
+                const block = document.getElementById(`mcq-block-${i}`);
+                const fb = document.getElementById(`mcq-fb-${i}`);
+                const userVal = selected ? selected.value : "No Answer";
+
+                if (userVal === item.correct) {
+                    score++;
+                    block.classList.add('is-correct');
+                } else {
+                    block.classList.add('is-wrong');
+                }
+
+                // Highlight correct and wrong options
+                item.options.forEach((opt, oIdx) => {
+                    const lbl = document.getElementById(`mcq-lbl-${i}-${oIdx}`);
+                    if (opt === item.correct) lbl.classList.add('correct-choice');
+                    if (selected && selected.value === opt && opt !== item.correct) lbl.classList.add('wrong-choice');
+                });
+
+                fb.style.display = 'block';
+                fb.innerHTML = `Correct Answer: <b>${item.correct}</b>`;
+                summaryAnswers.push({ q: item.q, user: userVal, correct: item.correct });
+            });
+
+            // 2. Evaluate TF
+            tfData.forEach((item, i) => {
+                const selected = document.querySelector(`input[name="tf-${i}"]:checked`);
+                const block = document.getElementById(`tf-block-${i}`);
+                const fb = document.getElementById(`tf-fb-${i}`);
+                const userVal = selected ? selected.value : "No Answer";
+
+                if (userVal === item.correct) {
+                    score++;
+                    block.classList.add('is-correct');
+                } else {
+                    block.classList.add('is-wrong');
+                }
+
+                ["صح (True)", "خطأ (False)"].forEach((opt, oIdx) => {
+                    const lbl = document.getElementById(`tf-lbl-${i}-${oIdx}`);
+                    if (opt === item.correct) lbl.classList.add('correct-choice');
+                    if (selected && selected.value === opt && opt !== item.correct) lbl.classList.add('wrong-choice');
+                });
+
+                fb.style.display = 'block';
+                fb.innerHTML = `Correct Answer: <b>${item.correct}</b>`;
+                summaryAnswers.push({ q: item.q, user: userVal, correct: item.correct });
+            });
+
+            // 3. Evaluate Drag and Drop
+            dragData.forEach((item, i) => {
+                const card = document.getElementById(`drag-card-${i}`);
+                const zone = document.getElementById(`drop-zone-${i}`);
+                const fb = document.getElementById(`drag-fb-${i}`);
+                const userVal = zone.getAttribute('data-answer') || "None";
+
+                if (userVal === item.target) {
+                    score++;
+                    card.classList.add('is-correct');
+                } else {
+                    card.classList.add('is-wrong');
+                }
+
+                fb.style.display = 'block';
+                fb.innerHTML = `Correct: <b>${item.target}</b>`;
+                summaryAnswers.push({ q: item.label, user: userVal, correct: item.target });
+            });
+
+            // 4. Evaluate Matching
+            matchingData.forEach((item, i) => {
+                const row = document.getElementById(`matching-row-${i}`);
+                const sel = document.getElementById(`matching-sel-${i}`);
+                const fb = document.getElementById(`matching-fb-${i}`);
+                const userVal = sel.value || "None";
+
+                if (userVal === item.en) {
+                    score++;
+                    row.classList.add('is-correct');
+                } else {
+                    row.classList.add('is-wrong');
+                }
+
+                fb.style.display = 'block';
+                fb.innerHTML = `Correct: <b>${item.en}</b>`;
+                summaryAnswers.push({ q: item.ar, user: userVal, correct: item.en });
+            });
+
+            // 5. Evaluate Dialogue Questions
+            dialogueData.forEach((item, i) => {
+                const selected = document.querySelector(`input[name="dial-${i}"]:checked`);
+                const block = document.getElementById(`dial-block-${i}`);
+                const fb = document.getElementById(`dial-fb-${i}`);
+                const userVal = selected ? selected.value : "No Answer";
+
+                if (userVal === item.correct) {
+                    score++;
+                    block.classList.add('is-correct');
+                } else {
+                    block.classList.add('is-wrong');
+                }
+
+                item.options.forEach((opt, oIdx) => {
+                    const lbl = document.getElementById(`dial-lbl-${i}-${oIdx}`);
+                    if (opt === item.correct) lbl.classList.add('correct-choice');
+                    if (selected && selected.value === opt && opt !== item.correct) lbl.classList.add('wrong-choice');
+                });
+
+                fb.style.display = 'block';
+                fb.innerHTML = `Correct Answer: <b>${item.correct}</b>`;
+                summaryAnswers.push({ q: item.q, user: userVal, correct: item.correct });
+            });
+
+            // 6. Evaluate Alif Madd
+            alifMaddData.forEach((item, i) => {
+                const selected = document.querySelector(`input[name="am-${i}"]:checked`);
+                const block = document.getElementById(`am-block-${i}`);
+                const fb = document.getElementById(`am-fb-${i}`);
+                const userVal = selected ? selected.value : "No Answer";
+
+                if (userVal === item.correct) {
+                    score++;
+                    block.classList.add('is-correct');
+                } else {
+                    block.classList.add('is-wrong');
+                }
+
+                item.options.forEach((opt, oIdx) => {
+                    const lbl = document.getElementById(`am-lbl-${i}-${oIdx}`);
+                    if (opt === item.correct) lbl.classList.add('correct-choice');
+                    if (selected && selected.value === opt && opt !== item.correct) lbl.classList.add('wrong-choice');
+                });
+
+                fb.style.display = 'block';
+                fb.innerHTML = `Correct Answer: <b>${item.correct}</b>`;
+                summaryAnswers.push({ q: item.q, user: userVal, correct: item.correct });
+            });
+
+            // Show Results
+            const percentage = Math.round((score / total) * 100);
+            const resultsCard = document.getElementById('results-card');
+            resultsCard.style.display = 'block';
+            resultsCard.scrollIntoView({ behavior: 'smooth' });
+
+            document.getElementById('score-display').innerText = `${score} / ${total}`;
+            document.getElementById('percentage-display').innerText = `${percentage}%`;
+
+            let msg = "";
+            if (percentage >= 90) {
+                msg = "🎉 Excellent! ممتاز جداً";
+                triggerCelebration();
+            } else if (percentage >= 75) {
+                msg = "🌟 Very Good! جيد جداً";
+            } else if (percentage >= 50) {
+                msg = "👍 Good Job! عمل جيد";
+            } else {
+                msg = "💪 Try Again! حاول مرة أخرى";
+            }
+            document.getElementById('motivational-msg').innerText = msg;
+
+            // Send Data to Formspree
+            sendFormspreeData(score, total, percentage, summaryAnswers);
+        }
+
+        /* Formspree Submission */
+        function sendFormspreeData(score, total, percentage, summary) {
+            const now = new Date();
+            const payload = {
+                score: `${score} / ${total}`,
+                percentage: `${percentage}%`,
+                date: now.toLocaleDateString(),
+                time: now.toLocaleTimeString(),
+                details: JSON.stringify(summary, null, 2)
+            };
+
+            fetch('https://formspree.io/f/mgogynln', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            }).catch(err => console.log('Formspree submission error:', err));
+        }
+
+        /* Celebration Animation (Confetti Canvas) */
+        function triggerCelebration() {
+            const canvas = document.getElementById('celeb-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let particles = [];
+            const colors = ['#f472b6', '#38bdf8', '#4ade80', '#f59e0b', '#c084fc'];
+
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3 + 2,
+                    speedX: Math.random() * 2 - 1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                if (particles.some(p => p.y < canvas.height)) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animate();
+        }
+
+        /* Reset Functionality */
+        function resetWorksheet() {
+            document.body.classList.remove('submitted');
+            document.getElementById('results-card').style.display = 'none';
+
+            // Re-render everything fresh
+            renderMCQ();
+            renderTF();
+            renderDragDrop();
+            renderMatching();
+            renderDialogue();
+            renderAlifMadd();
+
+            updateProgress();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* Initialize Page */
+        window.onload = function() {
+            totalItemsCount = mcqData.length + tfData.length + dragData.length + matchingData.length + dialogueData.length + alifMaddData.length;
+            renderMCQ();
+            renderTF();
+            renderDragDrop();
+            renderMatching();
+            renderDialogue();
+            renderAlifMadd();
+            updateProgress();
+        };
+    </script>
+</body>
+</html>
